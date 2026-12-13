@@ -1,5 +1,6 @@
 require "test_helper"
 require "net/smtp"
+require "minitest/mock"
 
 class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
   test "returns unprocessable entity when signup code email fails to send" do

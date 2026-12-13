@@ -18,13 +18,13 @@ class CustomersController < ApplicationController
     customers = customers_scope.to_a
     balances = customers.index_with { |customer| customer.available_transfer_total }
     customers = case @balance_filter
-                when "positive"
-                  customers.select { |customer| balances[customer].to_d.positive? }
-                when "zero"
-                  customers.select { |customer| balances[customer].to_d.zero? }
-                else
-                  customers
-                end
+    when "positive"
+      customers.select { |customer| balances[customer].to_d.positive? }
+    when "zero"
+      customers.select { |customer| balances[customer].to_d.zero? }
+    else
+      customers
+    end
     sorted_customers = customers.sort_by { |customer| -balances[customer].to_d }
     @customer_balances = balances.transform_keys(&:id)
     @pagy, @customers = pagy_array(sorted_customers)
